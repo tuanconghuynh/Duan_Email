@@ -1,0 +1,89 @@
+<h3 style="text-align:center">
+  KẾT QUẢ XÉT TỐT NGHIỆP ĐỢT THÁNG {{ exam_month }} NĂM {{ exam_year }}
+</h3>
+
+<p><strong>{{ name }}</strong> (MSSV: {{ student_id }})</p>
+
+{% if ok %}
+  <p><b>SINH VIÊN ĐÃ ĐỦ ĐIỀU KIỆN TỐT NGHIỆP</b></p>
+  <p>Số tín chỉ tích lũy: ({{ total_credits|default('') }} / {{ required_credits|default('') }})</p>
+  <p>Trung bình tích lũy hệ 4.0: ({{ gpa4|default('') }} / 4.0)</p>
+  <p>Xếp loại tốt nghiệp: {{ grad_rank|default('') }}</p>
+
+  <!-- <p><b>Thời gian nhận giấy tốt nghiệp tạm thời:</b>
+     Nhận tại {{ pickup_place }} vào {{ pickup_time }}.</p>
+
+  <p><b>Lễ tốt nghiệp:</b>
+     Dự kiến tổ chức vào {{ ceremony_month_year }}.
+     Vui lòng theo dõi WEBSITE KHOA/VIỆN để cập nhật.</p> -->
+
+  <p><b>XÁC NHẬN THÔNG TIN IN BẰNG</b></p>
+  <ul>
+    <li>Họ và tên: {{ name }}</li>
+    <li>MSSV: {{ student_id }}</li>
+    <li>Ngày sinh: {{ dob }}</li>
+    <li>Nơi sinh: {{ birthplace }}</li>
+    <li>Giới tính: {{ gender }}</li>
+    <li>Xếp loại tốt nghiệp: {{ grad_rank }}</li>
+  </ul>
+
+{% else %}
+  <p><b>SINH VIÊN KHÔNG ĐỦ ĐIỀU KIỆN TỐT NGHIỆP</b></p>
+  <ul>
+    <li>Họ và tên: {{ name }}</li>
+    <li>MSSV: {{ student_id }}</li>
+    <li>Ngày sinh: {{ dob }}</li>
+    <li>Nơi sinh: {{ birthplace }}</li>
+    <li>Giới tính: {{ gender }}</li>
+    <li>Số tín chỉ tích lũy: {{ total_credits }} / {{ required_credits }} tín chỉ</li>
+    <li>Điểm trung bình tích lũy (hệ 4): {{ gpa4 }} / {{ gpa4_max }}</li>
+  </ul>
+
+  {% if missing_reasons %}
+    <p><b>Lý do không đủ điều kiện xét:</b></p>
+    <ul>
+      {% for reason in (missing_reasons or '')|replace('|',';')|split(';') %}
+        {% if reason.strip() %}<li>{{ reason.strip() }}</li>{% endif %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if tuition_due|string|lower in ['true','1','x','yes'] %}
+    <p style="color:#b00020"><b>Chưa hoàn thành học phí.</b></p>
+    <p>
+      HỌC VIÊN VUI LÒNG TRUY CẬP VÀO HỆ THỐNG TRANG HỌC VIÊN ĐỂ KIỂM TRA VÀ HOÀN THÀNH HỌC PHÍ
+      {% if tuition_portal %} — <a href="{{ tuition_portal }}">MỞ TRANG HỌC VIÊN</a>{% endif %}
+    </p>
+  {% endif %}
+
+  {% if missing_docs %}
+    <p><b>Hồ sơ còn thiếu:</b></p>
+    <ul>
+      {% for d in (missing_docs or '').replace('|',';').split(';') %}
+        {% if d.strip() %}<li>{{ d.strip() }}</li>{% endif %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if failed_courses %}
+    <p><b>Môn học chưa đạt:</b></p>
+    <ul>
+      {% for c in (failed_courses or '')|replace('|',';')|split(';') %}
+        {% if c.strip() %}<li>{{ c.strip() }}</li>{% endif %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if supplement_link %}
+    <p><b>Link bổ sung hồ sơ qua:</b> <a href="{{ supplement_link }}">{{ supplement_link }}</a></p>
+  {% endif %}
+{% endif %}
+
+{% if contact_dept or contact_deadline or contact_email %}
+  <p><b>Lưu ý:</b>
+     Nếu có thắc mắc, vui lòng phản hồi cho {{ contact_dept }}
+     đến hết ngày {{ contact_deadline }} qua email: {{ contact_email }}.</p>
+
+  <p>Cấu trúc email: MSSV; Họ tên; Lớp; Số điện thoại; Nội dung phản hồi.</p>
+{% endif %}
+<p><i>Trân trọng,</i></p>

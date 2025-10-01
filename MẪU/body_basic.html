@@ -1,0 +1,4 @@
+<p>Chào {{ name }},</p>
+<p>Đây là thông báo chung gửi đến bạn. Ngày tạo: {{ today|default('01/09/2025') }}.</p>
+<p>Nội dung chính: {{ main_message|default('Lịch họp giao ban tuần tới...') }}</p>
+{% if action_link %}<p>Liên kết: <a href='{{ action_link }}'>Mở liên kết</a></p>{% endif %}

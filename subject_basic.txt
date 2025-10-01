@@ -1,0 +1,1 @@
+Thông báo chung từ {{ from_dept|default('Phòng Đào tạo') }}

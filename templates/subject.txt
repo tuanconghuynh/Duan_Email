@@ -1,0 +1,1 @@
+KẾT QUẢ XÉT TỐT NGHIỆP ĐỢT THÁNG {{ exam_month }} NĂM {{ exam_year }}
